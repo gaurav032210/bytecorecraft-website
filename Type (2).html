@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bytecorecraft | Custom Software Development & Enterprise IT — Austin, TX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              bg: '#0b0f19',
+              surface: '#121826',
+              surfaceHover: '#171f31',
+              border: '#1e293b',
+              cyan: '#38bdf8',
+              indigo: '#6366f1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Architectural Tech Grid Background */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.36) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.36) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Radial Hero Glow */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.15) 0%, rgba(99, 102, 241, 0.09) 40%, transparent 74%);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 12%, #38bdf8 52%, #818cf8 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glass Surface Card */
+    .glass-card {
+      background: rgba(18, 24, 38, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid #1e293b;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 34px -14px rgba(56, 189, 248, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#1e293b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Bytecorecraft Custom Geometric Logo & Wordmark -->
+      <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#38bdf8] to-[#6366f1] p-[1px] shadow-lg shadow-sky-500/20">
+          <div class="w-full h-full bg-[#0b0f19] rounded-[11px] flex items-center justify-center">
+            <!-- Custom Geometric Hex-Core SVG Mark -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="12,2 20.5,7 20.5,17 12,22 3.5,17 3.5,7" stroke="#38bdf8" stroke-width="1.8" fill="rgba(56,189,248,0.12)" />
+              <polygon points="12,6.5 16.8,9.25 16.8,14.75 12,17.5 7.2,14.75 7.2,9.25" stroke="#818cf8" stroke-width="1.6" fill="rgba(99,102,241,0.22)" />
+              <circle cx="12" cy="12" r="2" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+            Bytecore<span class="text-[#38bdf8]">craft</span>
+          </span>
+          <span class="font-mono text-[10px] text-slate-400 tracking-wider uppercase mt-0.5">Bytecorecraft.com • Austin, TX</span>
+        </div>
+      </a>
+
+      <!-- Desktop Smooth-Scroll Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#services" onclick="switchView('public')" class="hover:text-[#38bdf8] transition">Services</a>
+        <a href="#tech-stack" onclick="switchView('public')" class="hover:text-[#38bdf8] transition">Tech Stack</a>
+        <a href="#case-studies" onclick="switchView('public')" class="hover:text-[#38bdf8] transition">Case Studies</a>
+        <a href="#estimator" onclick="switchView('public')" class="hover:text-[#38bdf8] transition">Estimator</a>
+        <a href="#texas-hq" onclick="switchView('public')" class="hover:text-[#38bdf8] transition">Texas HQ</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Cloud DB Indicator -->
+        <div id="dbStatusBadge" title="Firebase Cloud Backend Status" class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#121826] border border-[#1e293b] text-[11px] font-mono text-slate-400">
+          <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="dbStatusText">Syncing DB...</span>
+        </div>
+
+        <!-- Toggleable Admin Portal Button with Live New Lead Badge -->
+        <button id="adminToggleBtn" onclick="toggleAdminView()" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#121826] hover:bg-[#1a2236] border border-[#1e293b] hover:border-[#6366f1]/60 text-xs sm:text-sm font-medium text-slate-200 transition">
+          <svg class="w-4 h-4 text-[#818cf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+          </svg>
+          <span id="adminToggleLabel">Admin Portal</span>
+          <span id="newLeadsBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#6366f1] text-white font-mono text-[11px] font-bold">0</span>
+        </button>
+
+        <!-- Primary CTA -->
+        <a href="#contact" onclick="switchView('public')" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#6366f1] hover:opacity-95 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-sky-500/20 transition">
+          <span>Start a Project</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-[#121826] border border-[#1e293b] text-slate-300 hover:text-white" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#121826] border-b border-[#1e293b] px-4 py-3 space-y-1.5 text-sm">
+      <a href="#services" onclick="switchView('public'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-[#1e293b] text-slate-200">Services</a>
+      <a href="#tech-stack" onclick="switchView('public'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-[#1e293b] text-slate-200">Tech Stack</a>
+      <a href="#case-studies" onclick="switchView('public'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-[#1e293b] text-slate-200">Case Studies</a>
+      <a href="#estimator" onclick="switchView('public'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-[#1e293b] text-slate-200">Project Estimator</a>
+      <a href="#texas-hq" onclick="switchView('public'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-[#1e293b] text-slate-200">Texas HQ &amp; Contact</a>
+      <div class="pt-2 border-t border-[#1e293b] px-3 text-xs font-mono text-[#38bdf8]">
+        Support@bytecorecraft.com
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC WEBSITE VIEW ==================== -->
+  <div id="publicView" class="flex-1">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative bg-tech-grid hero-glow pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-[#1e293b]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Texas Location Pill Badge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#121826] border border-[#1e293b] text-xs sm:text-sm text-slate-300 shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38bdf8] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#38bdf8]"></span>
+              </span>
+              <span class="font-medium">Engineered in <strong class="text-white">Austin, Texas</strong> • Serving Clients Nationwide</span>
+            </div>
+
+            <!-- Bold Headline -->
+            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] text-white">
+              Custom Software Engineering &amp; <span class="text-gradient">Enterprise IT Systems</span> Built for Scale
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+              Bytecorecraft partners with ambitious enterprises across Texas and North America to architect cloud-native applications, modernize mission-critical infrastructure, and deploy production AI automation.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#contact" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#6366f1] hover:opacity-95 text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-sky-500/20 transition flex items-center gap-2">
+                <span>Start a Project</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <a href="#case-studies" class="px-6 py-3.5 rounded-xl bg-[#121826] hover:bg-[#1a2234] border border-[#1e293b] hover:border-[#38bdf8]/50 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Explore Case Studies</span>
+              </a>
+            </div>
+
+            <!-- Direct Support Contact Strip -->
+            <div class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-400">
+              <a href="mailto:Support@bytecorecraft.com" class="flex items-center gap-1.5 text-[#38bdf8] hover:underline">
+                <span>✉</span> Support@bytecorecraft.com
+              </a>
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> (512) 555-0194</span>
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> US Central Time Engineering</span>
+            </div>
+          </div>
+
+          <!-- Right Interactive Live Cluster / Architecture Terminal Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-[#121826] border border-[#1e293b] shadow-2xl overflow-hidden">
+              <!-- Terminal Header -->
+              <div class="px-4 py-3 bg-[#0e131f] border-b border-[#1e293b] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                  <span class="ml-2 font-mono text-xs text-slate-400">bytecorecraft-atx // prod-core</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[11px] font-medium">99.98% SLA</span>
+              </div>
+
+              <!-- Terminal Body -->
+              <div class="p-5 font-mono text-xs space-y-4">
+                <div class="space-y-1.5 text-slate-300">
+                  <div class="text-slate-500">// Bytecorecraft Enterprise Delivery Engine</div>
+                  <div><span class="text-[#818cf8]">const</span> <span class="text-[#38bdf8]">platform</span> = <span class="text-amber-300">await</span> Bytecorecraft.deploy({</div>
+                  <div class="pl-4">hq: <span class="text-emerald-400">'Austin, TX 78701'</span>,</div>
+                  <div class="pl-4">security: <span class="text-emerald-400">'Zero-Trust + SOC2 Type II'</span>,</div>
+                  <div class="pl-4">supportDesk: <span class="text-emerald-400">'Support@bytecorecraft.com'</span>,</div>
+                  <div class="pl-4">uptimeTarget: <span class="text-[#38bdf8]">99.98</span></div>
+                  <div>});</div>
+                </div>
+
+                <!-- Live Telemetry Sub-cards -->
+                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-[#1e293b]">
+                  <div class="p-3 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+                    <div class="text-[11px] text-slate-400">Austin Edge Latency</div>
+                    <div class="text-lg font-bold text-[#38bdf8] mt-0.5"><span id="liveLatency">12</span> ms</div>
+                    <div class="text-[10px] text-emerald-400 mt-0.5">● US-South-1 Optimal</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+                    <div class="text-[11px] text-slate-400">CRM Pipeline Sync</div>
+                    <div class="text-lg font-bold text-white mt-0.5"><span id="heroLeadCounter">2</span> Active</div>
+                    <div class="text-[10px] text-[#818cf8] mt-0.5">Real-time Firestore</div>
+                  </div>
+                </div>
+
+                <!-- Quick Estimator Link -->
+                <div class="pt-1 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Need an instant scope &amp; budget?</span>
+                  <a href="#estimator" class="text-[#38bdf8] hover:underline font-semibold">Launch Cost Estimator →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Metrics Bar -->
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">99.98%</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Uptime SLA Guarantee</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#38bdf8]">180+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Enterprise Deployments</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#818cf8]">SOC 2 &amp; HIPAA</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Compliant Architecture</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">24/7 Austin SOC</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Dedicated Support &amp; NOC</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOFTWARE & IT SERVICES GRID (6 INTERACTIVE CARDS WITH REQUEST SCOPE) -->
+    <section id="services" class="py-20 border-b border-[#1e293b]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#38bdf8] font-semibold">// Software Engineering &amp; Enterprise IT</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Core Capabilities &amp; Managed Solutions</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+              Select any capability below to request a tailored engineering scope or add it directly to your project estimate.
+            </p>
+          </div>
+          <a href="mailto:Support@bytecorecraft.com?subject=Custom%20RFP%20Inquiry%20-%20Bytecorecraft" class="text-xs font-mono text-[#38bdf8] hover:underline shrink-0">
+            Have an RFP? Email Support@bytecorecraft.com →
+          </a>
+        </div>
+
+        <div id="servicesGrid" class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 6 interactive service cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE TECH STACK SECTION -->
+    <section id="tech-stack" class="py-20 bg-[#0d121f] border-b border-[#1e293b]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#818cf8] font-semibold">// Technology Stack &amp; Tooling</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Modern Enterprise Architecture</h2>
+            <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">
+              Filter by architectural layer to inspect the frameworks, cloud platforms, and AI pipelines our Austin engineers deploy in production.
+            </p>
+          </div>
+
+          <!-- Filterable Category Tabs -->
+          <div id="techTabs" class="flex flex-wrap gap-2 bg-[#121826] p-1.5 rounded-xl border border-[#1e293b]">
+            <button data-cat="Frontend" class="tech-tab active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#38bdf8] text-slate-950 transition">Frontend</button>
+            <button data-cat="Backend" class="tech-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Backend</button>
+            <button data-cat="Cloud & DevOps" class="tech-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">Cloud &amp; DevOps</button>
+            <button data-cat="AI & Data" class="tech-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">AI &amp; Data</button>
+          </div>
+        </div>
+
+        <div id="techStackContainer" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Tech stack cards populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED TEXAS CLIENT CASE STUDIES -->
+    <section id="case-studies" class="py-20 border-b border-[#1e293b]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#38bdf8] font-semibold">// Proven Texas &amp; National Results</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Featured Client Case Studies</h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md">
+            Real-world engineering outcomes delivered for enterprises across Houston, Dallas, and Austin.
+          </p>
+        </div>
+
+        <div id="caseStudiesGrid" class="mt-12 grid lg:grid-cols-3 gap-6">
+          <!-- Case studies populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE PROJECT COST & TIMELINE ESTIMATOR -->
+    <section id="estimator" class="py-20 bg-[#0d121f] border-b border-[#1e293b]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#38bdf8] font-semibold">// Interactive Scope &amp; Budget Calculator</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Project Cost &amp; Timeline Estimator</h2>
+          <p class="text-slate-400 mt-2 text-sm sm:text-base">
+            Toggle your required services, complexity tier, and delivery speed to calculate an instant ballpark range and submit it directly to the Bytecorecraft pipeline.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Configurator -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-7">
+            <!-- Step 1: Services -->
+            <div>
+              <label class="block text-sm font-semibold text-white mb-3">1. Select Desired Services (Multi-select)</label>
+              <div id="estimatorServicePills" class="grid sm:grid-cols-2 gap-2.5">
+                <!-- Toggle buttons injected via JS -->
+              </div>
+            </div>
+
+            <!-- Step 2: Complexity Tier -->
+            <div>
+              <label class="block text-sm font-semibold text-white mb-3">2. Complexity &amp; Compliance Tier</label>
+              <div class="grid grid-cols-3 gap-3">
+                <button type="button" data-complexity="mvp" class="complexity-btn active p-3.5 rounded-xl border border-[#38bdf8] bg-[#38bdf8]/10 text-left transition">
+                  <div class="font-bold text-sm text-white">MVP</div>
+                  <div class="text-xs text-slate-400 mt-1">Core product &amp; rapid launch</div>
+                </button>
+                <button type="button" data-complexity="growth" class="complexity-btn p-3.5 rounded-xl border border-[#1e293b] bg-[#0b0f19] hover:border-slate-600 text-left transition">
+                  <div class="font-bold text-sm text-white">Growth</div>
+                  <div class="text-xs text-slate-400 mt-1">Multi-tenant &amp; API integrations</div>
+                </button>
+                <button type="button" data-complexity="enterprise" class="complexity-btn p-3.5 rounded-xl border border-[#1e293b] bg-[#0b0f19] hover:border-slate-600 text-left transition">
+                  <div class="font-bold text-sm text-white">Enterprise</div>
+                  <div class="text-xs text-slate-400 mt-1">SOC 2 / HIPAA &amp; HA cluster</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Delivery Speed -->
+            <div>
+              <label class="block text-sm font-semibold text-white mb-3">3. Delivery Speed</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-timeline="standard" class="timeline-btn active p-3.5 rounded-xl border border-[#38bdf8] bg-[#38bdf8]/10 text-left transition">
+                  <div class="font-bold text-sm text-white">Standard Velocity</div>
+                  <div class="text-xs text-slate-400 mt-1">Balanced agile sprint cadence</div>
+                </button>
+                <button type="button" data-timeline="accelerated" class="timeline-btn p-3.5 rounded-xl border border-[#1e293b] bg-[#0b0f19] hover:border-slate-600 text-left transition">
+                  <div class="font-bold text-sm text-white">Accelerated Squad</div>
+                  <div class="text-xs text-slate-400 mt-1">Parallel tracks &amp; priority release</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Summary & Direct Submission -->
+          <div class="lg:col-span-5 rounded-2xl bg-gradient-to-b from-[#161e31] to-[#121826] border border-[#38bdf8]/35 p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex items-center justify-between border-b border-[#1e293b] pb-4">
+              <div>
+                <span class="font-mono text-xs text-[#38bdf8] uppercase">Estimated Investment</span>
+                <div id="estimatePriceRange" class="text-3xl sm:text-4xl font-extrabold text-white mt-1">$28,000 – $37,000</div>
+              </div>
+              <div class="text-right">
+                <span class="font-mono text-xs text-slate-400 uppercase">Timeline</span>
+                <div id="estimateDuration" class="text-lg font-bold text-[#818cf8] mt-1">6 – 9 Weeks</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-300">
+              <div class="flex justify-between gap-3">
+                <span class="text-slate-400 shrink-0">Selected Services:</span>
+                <span id="estimateSummaryServices" class="font-medium text-right text-white">Custom Software &amp; SaaS</span>
+              </div>
+              <div class="flex justify-between gap-3">
+                <span class="text-slate-400 shrink-0">Recommended Pod:</span>
+                <span id="estimateSquad" class="font-mono text-[#38bdf8] text-right">1 Tech Lead, 2 Full-Stack, 1 QA</span>
+              </div>
+            </div>
+
+            <!-- Lock-In Form -->
+            <form id="estimatorSubmitForm" class="space-y-3 pt-2 border-t border-[#1e293b]">
+              <div class="text-xs font-semibold text-white">Submit estimate to receive a roadmap from Support@bytecorecraft.com:</div>
+              <input type="text" id="estName" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <input type="email" id="estEmail" required placeholder="Work Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+                <input type="text" id="estCompany" required placeholder="Company Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+              </div>
+              <button type="submit" id="estSubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#6366f1] hover:opacity-95 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/20 transition">
+                Submit Estimate to Engineering Team
+              </button>
+            </form>
+
+            <!-- Estimator Confirmation Box -->
+            <div id="estSuccessBanner" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-300 space-y-1">
+              <div class="font-bold text-emerald-200">✓ Estimate Logged in Bytecorecraft Pipeline!</div>
+              <div id="estSuccessRef" class="font-mono font-bold">Reference ID: #BCC-0000</div>
+              <div>Our Austin architects will follow up shortly via <span class="underline">Support@bytecorecraft.com</span>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & CONSULTATION SECTION (TEXAS HQ) -->
+    <section id="contact" class="py-20">
+      <div id="texas-hq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Full Validated Contact & Consultation Form -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#38bdf8] font-semibold">// Direct Consultation</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Start Your Project With Bytecorecraft</h2>
+            <p class="text-slate-400 text-sm mt-2">
+              Share your requirements below or email us directly at <a href="mailto:Support@bytecorecraft.com" class="text-[#38bdf8] hover:underline font-medium">Support@bytecorecraft.com</a>. All inquiries sync in real time with our Admin Lead Portal.
+            </p>
+
+            <form id="contactInquiryForm" class="mt-6 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Name *</label>
+                  <input type="text" id="contactName" required placeholder="e.g., Jordan Vance" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Work Email *</label>
+                  <input type="email" id="contactEmail" required placeholder="jordan@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Company Name *</label>
+                  <input type="text" id="contactCompany" required placeholder="e.g., Apex Energy Corp" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Phone Number</label>
+                  <input type="tel" id="contactPhone" placeholder="(512) 555-0199" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Service Needed *</label>
+                  <select id="contactService" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none">
+                    <option value="Custom Software & SaaS Development">Custom Software &amp; SaaS Development</option>
+                    <option value="Mobile App Engineering">Mobile App Engineering (iOS, Android, React Native / Flutter)</option>
+                    <option value="Cloud Architecture & DevOps">Cloud Architecture &amp; DevOps (AWS, Azure, GCP, Kubernetes)</option>
+                    <option value="Managed IT & Cybersecurity">Managed IT &amp; Cybersecurity (24/7 SOC, Zero-Trust)</option>
+                    <option value="AI, Data Engineering & Automation">AI, Data Engineering &amp; Automation</option>
+                    <option value="Dedicated Engineering Teams">Dedicated Engineering Teams</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Estimated Budget *</label>
+                  <select id="contactBudget" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none">
+                    <option value="$15,000 – $30,000">$15,000 – $30,000</option>
+                    <option value="$30,000 – $75,000" selected>$30,000 – $75,000</option>
+                    <option value="$75,000 – $150,000">$75,000 – $150,000</option>
+                    <option value="$150,000+">$150,000+ (Enterprise)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Project Details *</label>
+                <textarea id="contactDetails" rows="4" required placeholder="Describe your software goals, target launch timeline, integrations, or compliance requirements..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <span class="text-xs text-slate-400">🔒 Mutual NDA available prior to technical discovery.</span>
+                <button type="submit" id="contactSubmitBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#6366f1] hover:opacity-95 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/20 transition">
+                  Submit Project Inquiry
+                </button>
+              </div>
+            </form>
+
+            <!-- Real-time Submission Confirmation Card -->
+            <div id="contactConfirmationCard" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 text-emerald-300 font-bold text-sm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Inquiry Saved to Bytecorecraft Database
+                </span>
+                <span id="contactRefBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-mono text-xs font-bold">#BCC-2026</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Thank you! A solutions architect from <a href="mailto:Support@bytecorecraft.com" class="text-[#38bdf8] underline">Support@bytecorecraft.com</a> will respond within 1 business day. You can also manage this lead immediately in the <button type="button" onclick="toggleAdminView()" class="text-[#38bdf8] underline font-semibold">Admin Portal</button>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Texas HQ Contact Card with Austin Timezone Status & Copy Email -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] font-mono text-xs font-semibold">TEXAS HEADQUARTERS</span>
+                <!-- Interactive Austin Office Status / Timezone Indicator -->
+                <div id="austinOfficeStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0b0f19] border border-[#1e293b] font-mono text-[11px]">
+                  <span id="austinStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="austinTimeText" class="text-slate-300">Austin CST</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold text-white">Bytecorecraft — Austin, TX</h3>
+                <p class="text-sm text-slate-400 mt-1">Silicon Hills Engineering &amp; 24/7 Security Operations</p>
+              </div>
+
+              <div class="space-y-4 text-sm text-slate-300 pt-2 border-t border-[#1e293b]">
+                <!-- Address -->
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <div>
+                    <div class="font-semibold text-white">600 Congress Ave, Suite 1400</div>
+                    <div class="text-slate-400 text-xs">Austin, TX 78701, USA</div>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-[#38bdf8] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <div>
+                    <a href="tel:+15125550194" class="font-semibold text-white hover:text-[#38bdf8] transition">(512) 555-0194</a>
+                    <div class="text-slate-400 text-xs">Direct Austin Solutions Desk</div>
+                  </div>
+                </div>
+
+                <!-- Official Email with One-Click Copy -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <svg class="w-5 h-5 text-[#38bdf8] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <div class="min-w-0">
+                      <a href="mailto:Support@bytecorecraft.com" class="font-semibold text-[#38bdf8] hover:underline text-xs sm:text-sm block truncate">Support@bytecorecraft.com</a>
+                      <div class="text-slate-400 text-[11px]">Official Engineering &amp; Client Support</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="copySupportEmail()" class="px-2.5 py-1.5 rounded-lg bg-[#121826] hover:bg-[#1e293b] border border-[#1e293b] text-[11px] font-mono text-slate-200 shrink-0 transition" title="Copy Support@bytecorecraft.com">
+                    Copy
+                  </button>
+                </div>
+
+                <!-- Business Hours -->
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-[#818cf8] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <div>
+                    <div class="font-semibold text-white">Mon–Fri, 8:00 AM – 6:00 PM CST/CDT</div>
+                    <div class="text-slate-400 text-xs">24/7/365 NOC &amp; Incident Response for Managed IT</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stylized Austin Congress Ave Vector Map -->
+              <div class="relative rounded-xl overflow-hidden border border-[#1e293b] bg-[#0b0f19] h-44 flex items-center justify-center">
+                <svg class="w-full h-full" viewBox="0 0 400 180" fill="none">
+                  <g stroke="#1e293b" stroke-width="1.2">
+                    <line x1="0" y1="35" x2="400" y2="35"/>
+                    <line x1="0" y1="75" x2="400" y2="75"/>
+                    <line x1="0" y1="115" x2="400" y2="115"/>
+                    <line x1="70" y1="0" x2="70" y2="180"/>
+                    <line x1="140" y1="0" x2="140" y2="180"/>
+                    <line x1="205" y1="0" x2="205" y2="180" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="280" y1="0" x2="280" y2="180"/>
+                    <line x1="350" y1="0" x2="350" y2="180"/>
+                  </g>
+                  <path d="M0 145 Q 110 130, 205 148 T 400 138 L 400 180 L 0 180 Z" fill="rgba(56, 189, 248, 0.12)" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.5"/>
+                  <text x="265" y="164" fill="#38bdf8" font-family="JetBrains Mono" font-size="9" opacity="0.8">Lady Bird Lake</text>
+                  <text x="212" y="25" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">Congress Ave</text>
+                  <circle cx="205" cy="75" r="18" fill="rgba(56, 189, 248, 0.18)"/>
+                  <circle cx="205" cy="75" r="7" fill="#38bdf8" stroke="#0b0f19" stroke-width="2"/>
+                  <rect x="220" y="55" width="152" height="38" rx="8" fill="#121826" stroke="#38bdf8" stroke-opacity="0.6"/>
+                  <text x="230" y="71" fill="#ffffff" font-family="Inter" font-weight="700" font-size="10">Bytecorecraft.com HQ</text>
+                  <text x="230" y="84" fill="#94a3b8" font-family="JetBrains Mono" font-size="8.5">600 Congress Ave, Austin TX</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER WITH NEWSLETTER SUBSCRIPTION -->
+    <footer class="bg-[#080b13] border-t border-[#1e293b] pt-14 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#1e293b]">
+          <!-- Brand Info -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#38bdf8] to-[#6366f1] p-[1px]">
+                <div class="w-full h-full bg-[#0b0f19] rounded-[7px] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                    <polygon points="12,2 20.5,7 20.5,17 12,22 3.5,17 3.5,7" stroke="#38bdf8" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="2.2" fill="#818cf8"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="font-bold text-lg text-white">Bytecore<span class="text-[#38bdf8]">craft</span></span>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Austin-headquartered software engineering, cloud modernization, and managed cybersecurity firm serving enterprises nationwide.
+            </p>
+            <div class="space-y-1 text-xs font-mono text-slate-400">
+              <div>600 Congress Ave, Suite 1400 • Austin, TX 78701</div>
+              <div>
+                <a href="mailto:Support@bytecorecraft.com" class="text-[#38bdf8] hover:underline">Support@bytecorecraft.com</a> • (512) 555-0194
+              </div>
+            </div>
+          </div>
+
+          <!-- Services Links -->
+          <div class="lg:col-span-2 space-y-2.5 text-sm">
+            <div class="font-semibold text-white">Services</div>
+            <ul class="space-y-2 text-slate-400 text-xs">
+              <li><a href="#services" class="hover:text-[#38bdf8]">Custom SaaS &amp; Web</a></li>
+              <li><a href="#services" class="hover:text-[#38bdf8]">Mobile Engineering</a></li>
+              <li><a href="#services" class="hover:text-[#38bdf8]">Cloud &amp; DevOps</a></li>
+              <li><a href="#services" class="hover:text-[#38bdf8]">Managed IT &amp; SOC</a></li>
+              <li><a href="#services" class="hover:text-[#38bdf8]">AI &amp; Data Pipelines</a></li>
+            </ul>
+          </div>
+
+          <!-- Company & Compliance -->
+          <div class="lg:col-span-2 space-y-2.5 text-sm">
+            <div class="font-semibold text-white">Company</div>
+            <ul class="space-y-2 text-slate-400 text-xs">
+              <li><a href="#case-studies" class="hover:text-[#38bdf8]">Case Studies</a></li>
+              <li><a href="#tech-stack" class="hover:text-[#38bdf8]">Tech Stack</a></li>
+              <li><a href="#estimator" class="hover:text-[#38bdf8]">Project Estimator</a></li>
+              <li><a href="#texas-hq" class="hover:text-[#38bdf8]">Austin, TX HQ</a></li>
+              <li><button onclick="toggleAdminView()" class="hover:text-[#818cf8] text-left">Admin Lead Portal</button></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter Form -->
+          <div class="lg:col-span-4 space-y-3">
+            <div class="font-semibold text-white text-sm">Bytecorecraft Architecture Briefing</div>
+            <p class="text-xs text-slate-400">
+              Monthly cloud engineering insights, security advisories, and enterprise AI patterns from our Austin team.
+            </p>
+            <form id="newsletterForm" class="flex gap-2">
+              <input type="email" id="newsletterEmail" required placeholder="you@company.com" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#121826] border border-[#1e293b] focus:border-[#38bdf8] text-sm text-white outline-none" />
+              <button type="submit" id="newsletterBtn" class="px-4 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm shrink-0 transition">
+                Subscribe
+              </button>
+            </form>
+            <div id="newsletterFeedback" class="hidden text-xs font-medium"></div>
+            <div class="flex flex-wrap gap-2 pt-1 text-[10px] font-mono text-slate-400">
+              <span class="px-2 py-0.5 rounded bg-[#121826] border border-[#1e293b]">SOC 2 TYPE II</span>
+              <span class="px-2 py-0.5 rounded bg-[#121826] border border-[#1e293b]">HIPAA READY</span>
+              <span class="px-2 py-0.5 rounded bg-[#121826] border border-[#1e293b]">ISO 27001 ALIGNED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div>© 2026 Bytecorecraft LLC (Bytecorecraft.com). All rights reserved. Austin, Texas, USA.</div>
+          <div class="flex items-center gap-5">
+            <a href="mailto:Support@bytecorecraft.com" class="hover:text-[#38bdf8]">Support@bytecorecraft.com</a>
+            <span>Privacy Policy</span>
+            <span>Security Posture</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== 7. BUILT-IN ADMIN LEAD DASHBOARD VIEW ==================== -->
+  <section id="adminView" class="hidden flex-1 bg-[#0b0f19] py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+      <!-- Admin Top Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#1e293b]">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-[#6366f1]/20 border border-[#6366f1]/40 text-[#818cf8] font-mono text-xs font-semibold">BYTECORECRAFT ADMIN PORTAL</span>
+            <span class="text-xs font-mono text-emerald-400">● Real-Time Firestore Sync</span>
+            <span class="text-xs font-mono text-slate-400">• Support@bytecorecraft.com</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Client Inquiries &amp; Project Pipeline</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Manage incoming project briefs, estimator submissions, status stages, and newsletter subscribers.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="seedSampleLeads()" class="px-3.5 py-2 rounded-xl bg-[#121826] hover:bg-[#1a2234] border border-[#1e293b] text-xs font-medium text-slate-300 transition">
+            + Add Sample Lead
+          </button>
+          <button onclick="switchView('public')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#6366f1] text-slate-950 font-bold text-xs sm:text-sm transition">
+            ← Back to Public Site
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Total Inquiries</div>
+          <div id="kpiTotalLeads" class="text-2xl font-extrabold text-white mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">New Leads</div>
+          <div id="kpiNewLeads" class="text-2xl font-extrabold text-[#38bdf8] mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">In Review</div>
+          <div id="kpiReviewLeads" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Contacted</div>
+          <div id="kpiContactedLeads" class="text-2xl font-extrabold text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 col-span-2 lg:col-span-1">
+          <div class="text-xs text-slate-400">Newsletter Subscribers</div>
+          <div id="kpiSubscribers" class="text-2xl font-extrabold text-[#818cf8] mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Admin View Mode Switcher (Inquiries vs Newsletter Subscribers) & Filters -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#121826] p-3.5 rounded-2xl border border-[#1e293b]">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Primary Tab Switch -->
+          <div class="flex items-center gap-1 bg-[#0b0f19] p-1 rounded-xl border border-[#1e293b] mr-2">
+            <button id="adminTabInquiries" onclick="switchAdminSubTab('inquiries')" class="px-3 py-1.5 rounded-lg bg-[#6366f1] text-white font-semibold text-xs transition">
+              Project Inquiries
+            </button>
+            <button id="adminTabSubscribers" onclick="switchAdminSubTab('subscribers')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white font-medium text-xs transition">
+              Newsletter Subscribers
+            </button>
+          </div>
+
+          <!-- Status Filter Pills -->
+          <div id="statusFilterGroup" class="flex flex-wrap items-center gap-1.5">
+            <button data-status="All" class="admin-filter-btn active px-3 py-1.5 rounded-lg bg-[#38bdf8] text-slate-950 font-semibold text-xs transition">All</button>
+            <button data-status="New" class="admin-filter-btn px-3 py-1.5 rounded-lg text-slate-300 hover:bg-[#1e293b] font-medium text-xs transition">New</button>
+            <button data-status="In Review" class="admin-filter-btn px-3 py-1.5 rounded-lg text-slate-300 hover:bg-[#1e293b] font-medium text-xs transition">In Review</button>
+            <button data-status="Contacted" class="admin-filter-btn px-3 py-1.5 rounded-lg text-slate-300 hover:bg-[#1e293b] font-medium text-xs transition">Contacted</button>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-72">
+          <input type="text" id="adminSearchInput" placeholder="Search name, company, email, #BCC..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#0b0f19] border border-[#1e293b] focus:border-[#38bdf8] text-xs text-white outline-none" />
+          <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Inquiries Table Panel -->
+      <div id="adminInquiriesPanel" class="rounded-2xl bg-[#121826] border border-[#1e293b] overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#1e293b] bg-[#0e131f] text-[11px] font-mono uppercase text-slate-400">
+                <th class="py-3.5 px-4">Ref ID &amp; Date</th>
+                <th class="py-3.5 px-4">Client &amp; Company</th>
+                <th class="py-3.5 px-4">Service &amp; Source</th>
+                <th class="py-3.5 px-4">Budget / Estimate</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminLeadsTableBody" class="divide-y divide-[#1e293b] text-xs sm:text-sm">
+              <tr>
+                <td colspan="6" class="py-10 text-center text-slate-400">Loading real-time leads from database...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Newsletter Subscribers Panel -->
+      <div id="adminSubscribersPanel" class="hidden rounded-2xl bg-[#121826] border border-[#1e293b] overflow-hidden shadow-xl">
+        <div class="p-4 bg-[#0e131f] border-b border-[#1e293b] flex items-center justify-between">
+          <span class="text-xs font-mono uppercase text-slate-300 font-semibold">Bytecorecraft Architecture Briefing — Mailing List</span>
+          <span id="subscriberCountPill" class="font-mono text-xs text-[#818cf8]">0 subscribers</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#1e293b] text-[11px] font-mono uppercase text-slate-400">
+                <th class="py-3 px-4">Subscriber Email</th>
+                <th class="py-3 px-4">Subscribed Date</th>
+                <th class="py-3 px-4 text-right">Direct Action</th>
+              </tr>
+            </thead>
+            <tbody id="subscribersTableBody" class="divide-y divide-[#1e293b] text-xs sm:text-sm">
+              <tr><td colspan="3" class="py-8 text-center text-slate-500">No subscribers yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CASE STUDY DETAILS MODAL ==================== -->
+  <div id="caseStudyModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121826] border border-[#1e293b] rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('caseStudyModal')" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-[#0b0f19] hover:bg-[#1e293b] text-slate-400 hover:text-white flex items-center justify-center">✕</button>
+      <div id="caseModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== INSPECT BRIEF MODAL ==================== -->
+  <div id="leadDetailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121826] border border-[#1e293b] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 relative">
+      <button onclick="closeModal('leadDetailModal')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#0b0f19] hover:bg-[#1e293b] text-slate-400 hover:text-white flex items-center justify-center">✕</button>
+      <div id="leadDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Notification -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#121826] border border-[#38bdf8]/60 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8] shrink-0"></span>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <!-- ==================== FIREBASE & APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== 1. BYTECORECRAFT SERVICE & CONTENT CATALOG ====================
+    const SERVICES = [
+      {
+        id: 'saas',
+        dropdownValue: 'Custom Software & SaaS Development',
+        title: 'Custom Software & SaaS Development',
+        tag: 'Core Engineering',
+        baseCost: 28000,
+        weeks: 7,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>`,
+        desc: 'Multi-tenant SaaS platforms, high-throughput REST/GraphQL APIs, internal enterprise portals, and legacy monolith modernization.',
+        bullets: ['Multi-tenant SaaS & RBAC architecture', 'Microservices & event-driven APIs', 'Automated CI/CD & zero-downtime deploys']
+      },
+      {
+        id: 'mobile',
+        dropdownValue: 'Mobile App Engineering',
+        title: 'Mobile App Engineering',
+        tag: 'iOS • Android • Cross-Platform',
+        baseCost: 24000,
+        weeks: 6,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>`,
+        desc: 'High-performance iOS and Android applications engineered with React Native, Flutter, and Swift for consumer and field enterprise scale.',
+        bullets: ['Offline-first sync & real-time telemetry', 'App Store & Enterprise MDM rollout', 'Biometric auth & encrypted local vault']
+      },
+      {
+        id: 'cloud',
+        dropdownValue: 'Cloud Architecture & DevOps',
+        title: 'Cloud Architecture & DevOps',
+        tag: 'AWS • Azure • GCP • K8s',
+        baseCost: 18000,
+        weeks: 4,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>`,
+        desc: 'Resilient cloud migrations, Kubernetes orchestration, Terraform Infrastructure-as-Code, and FinOps cloud spend optimization.',
+        bullets: ['Multi-region AWS, Azure & GCP landing zones', 'Kubernetes (EKS/AKS) auto-scaling', '35% average cloud infrastructure savings']
+      },
+      {
+        id: 'security',
+        dropdownValue: 'Managed IT & Cybersecurity',
+        title: 'Managed IT & Cybersecurity',
+        tag: '24/7 SOC • Zero-Trust',
+        baseCost: 16000,
+        weeks: 3,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>`,
+        desc: '24/7 Austin Security Operations Center (SOC), zero-trust network architecture, endpoint hardening, and SOC 2 / HIPAA readiness.',
+        bullets: ['24/7 Threat Detection & Incident Response', 'Zero-Trust IAM & SSO enforcement', 'SOC 2 Type II, HIPAA & PCI-DSS audits']
+      },
+      {
+        id: 'ai',
+        dropdownValue: 'AI, Data Engineering & Automation',
+        title: 'AI, Data Engineering & Automation',
+        tag: 'LLM Agents • Pipelines • BI',
+        baseCost: 26000,
+        weeks: 6,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>`,
+        desc: 'Private enterprise LLM agents, Retrieval-Augmented Generation (RAG) systems, Snowflake data pipelines, and executive BI dashboards.',
+        bullets: ['Private VPC LLM & RAG knowledge bases', 'Real-time ETL & warehouse architecture', 'Automated document & ERP workflows']
+      },
+      {
+        id: 'squads',
+        dropdownValue: 'Dedicated Engineering Teams',
+        title: 'Dedicated Engineering Teams',
+        tag: 'US-Aligned Agile Squads',
+        baseCost: 22000,
+        weeks: 4,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>`,
+        desc: 'Embed senior full-stack developers, DevOps architects, and product engineers directly into your US Central Time agile workflows.',
+        bullets: ['Senior US-aligned engineering pods', 'Dedicated Tech Lead & Scrum governance', '100% client IP ownership & flexible scaling']
+      }
+    ];
+
+    const TECH_STACK = {
+      'Frontend': [
+        { name: 'React 19 & Next.js', role: 'SSR & High-Speed Web Apps', badge: 'Core UI' },
+        { name: 'TypeScript 5', role: 'Strict End-to-End Type Safety', badge: 'Language' },
+        { name: 'Tailwind CSS', role: 'Accessible Enterprise Design Systems', badge: 'UI System' },
+        { name: 'React Native & Flutter', role: 'Cross-Platform iOS & Android', badge: 'Mobile' }
+      ],
+      'Backend': [
+        { name: 'Node.js & NestJS', role: 'Scalable Event-Driven APIs', badge: 'Runtime' },
+        { name: 'Python & FastAPI', role: 'Microservices & AI Inference', badge: 'Compute' },
+        { name: 'Go (Golang)', role: 'Low-Latency Distributed Engines', badge: 'Systems' },
+        { name: 'PostgreSQL & Redis', role: 'ACID Persistence & Sub-ms Cache', badge: 'Database' }
+      ],
+      'Cloud & DevOps': [
+        { name: 'AWS (EKS, Lambda, RDS)', role: 'HIPAA & GovCloud Architectures', badge: 'Primary Cloud' },
+        { name: 'Microsoft Azure', role: 'Hybrid Cloud & Entra ID Security', badge: 'Enterprise' },
+        { name: 'Docker & Kubernetes', role: 'Zero-Downtime Orchestration', badge: 'Containers' },
+        { name: 'Terraform & GitHub Actions', role: 'Infrastructure-as-Code & CI/CD', badge: 'DevSecOps' }
+      ],
+      'AI & Data': [
+        { name: 'Private LLMs & RAG', role: 'Enterprise Knowledge Assistants', badge: 'GenAI' },
+        { name: 'PyTorch & LangGraph', role: 'Multi-Agent Workflow Automation', badge: 'ML Ops' },
+        { name: 'Snowflake & dbt', role: 'Modern Cloud Data Warehousing', badge: 'Analytics' },
+        { name: 'Apache Kafka & PowerBI', role: 'Streaming Telemetry & Executive BI', badge: 'Real-Time' }
+      ]
+    };
+
+    const CASE_STUDIES = [
+      {
+        id: 'houston-medtech',
+        city: 'Houston, TX',
+        industry: 'MedTech & Healthcare Logistics',
+        title: 'HIPAA-Compliant Cold-Chain Telemetry & Dispatch Platform',
+        metric: '42% Faster Dispatch',
+        secondaryMetric: '99.99% Uptime SLA',
+        summary: 'Modernized critical medical specimen routing across 140+ Texas hospitals with real-time GPS and temperature telemetry.',
+        challenge: 'Siloed on-premise databases caused dispatch delays and manual compliance logging across Greater Houston medical centers.',
+        solution: 'Bytecorecraft architected a HIPAA-eligible AWS platform using Node.js, React, and encrypted IoT telemetry streams with immutable audit trails.',
+        impact: ['42% faster critical medical specimen transit', '100% pass rate on HIPAA & SOC 2 audits', '$1.4M annual operational cost savings']
+      },
+      {
+        id: 'dallas-fintech',
+        city: 'Dallas, TX',
+        industry: 'FinTech & Commercial Payments',
+        title: 'Real-Time Commercial Treasury & ACH Clearing Engine',
+        metric: '$2.8B+ Annual Volume',
+        secondaryMetric: '18ms API Latency',
+        summary: 'Engineered a high-throughput B2B payment clearing engine with automated ML fraud detection for a Dallas financial institution.',
+        challenge: 'Legacy overnight batch jobs created 24-hour settlement delays for middle-market commercial clients across Texas.',
+        solution: 'Built Go microservices backed by partitioned PostgreSQL, Apache Kafka event streams, and real-time anomaly scoring.',
+        impact: ['Sub-20ms payment authorization latency', '$2.8B+ processed in the first 12 months', '68% reduction in false-positive fraud holds']
+      },
+      {
+        id: 'austin-energy',
+        city: 'Austin, TX',
+        industry: 'Clean Energy & Smart Grid',
+        title: 'ERCOT Grid Load Forecasting & Cloud Control Plane',
+        metric: '31% Cloud Spend Saved',
+        secondaryMetric: '500K+ Connected Nodes',
+        summary: 'Migrated an Austin clean-energy operator’s distributed battery telemetry platform to auto-scaling Kubernetes clusters.',
+        challenge: 'Extreme Texas summer grid peaks overwhelmed monolithic servers, causing telemetry lag across 500,000+ smart inverters.',
+        solution: 'Deployed multi-AZ AWS EKS clusters, TimescaleDB ingestion pipelines, and predictive AI load-balancing models.',
+        impact: ['31% reduction in monthly AWS spend', 'Handled 10x summer peak telemetry bursts', 'Sub-second grid frequency response']
+      }
+    ];
+
+    // ==================== 2. STATE & FIREBASE BACKEND LAYER ====================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bytecorecraft-austin-tx';
+
+    let allLeads = [];
+    let allSubscribers = [];
+    let activeStatusFilter = 'All';
+    let adminSearchQuery = '';
+    let activeAdminSubTab = 'inquiries';
+    let hasCheckedInitialSeed = false;
+
+    // Estimator State
+    let selectedServiceIds = new Set(['saas']);
+    let selectedComplexity = 'mvp';
+    let selectedTimeline = 'standard';
+
+    // Render Initial UI Immediately
+    renderServices();
+    renderTechStack('Frontend');
+    renderCaseStudies();
+    renderEstimatorPills();
+    recalculateEstimate();
+    startLiveTelemetry();
+    updateAustinOfficeClock();
+    setInterval(updateAustinOfficeClock, 30000);
+
+    // Initialize Firebase Auth & Firestore
+    async function initBackend() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setDbStatus('error', 'DB Config Missing');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Rule 3: Authenticate FIRST before any Firestore query
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+        });
+
+        setDbStatus('connected', 'Cloud DB Live');
+        subscribeToRealtimeCollections();
+      } catch (err) {
+        console.error('Bytecorecraft backend init error:', err);
+        setDbStatus('error', 'Offline Mode');
+      }
+    }
+
+    function setDbStatus(status, label) {
+      const dot = document.getElementById('dbStatusDot');
+      const text = document.getElementById('dbStatusText');
+      if (!dot || !text) return;
+      text.textContent = label;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        status === 'connected' ? 'bg-emerald-400' :
+        status === 'error' ? 'bg-rose-500' : 'bg-amber-400 animate-pulse'
+      );
+    }
+
+    // Rule 1: Strict Artifact Public Collection Paths
+    function inquiriesColRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+    }
+    function newsletterColRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'newsletter');
+    }
+
+    // ==================== 3. SERVICE-LAYER REST-MIRROR FUNCTIONS ====================
+    async function createInquiry(payload) {
+      if (!db || !currentUser) throw new Error('Database not authenticated');
+      const refCode = 'BCC-' + Math.floor(1000 + Math.random() * 9000);
+      const record = {
+        refCode,
+        source: payload.source || 'Contact Form',
+        name: payload.name,
+        email: payload.email,
+        company: payload.company,
+        phone: payload.phone || 'Not provided',
+        service: payload.service,
+        budget: payload.budget,
+        details: payload.details,
+        status: 'New',
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      };
+      await addDoc(inquiriesColRef(), record);
+      return refCode;
+    }
+
+    async function updateInquiryStatus(docId, status) {
+      if (!db || !currentUser) return;
+      const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', docId);
+      await updateDoc(docRef, { status });
+    }
+
+    async function deleteInquiry(docId) {
+      if (!db || !currentUser) return;
+      const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', docId);
+      await deleteDoc(docRef);
+    }
+
+    async function subscribeNewsletter(email) {
+      if (!db || !currentUser) throw new Error('Database not authenticated');
+      await addDoc(newsletterColRef(), {
+        email,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+    }
+
+    // Rule 2: Simple collection listeners with in-memory sorting/filtering
+    function subscribeToRealtimeCollections() {
+      if (!db || !currentUser) return;
+
+      onSnapshot(
+        inquiriesColRef(),
+        async (snapshot) => {
+          const items = [];
+          snapshot.forEach((snap) => items.push({ id: snap.id, ...snap.data() }));
+          items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          allLeads = items;
+
+          if (!hasCheckedInitialSeed && items.length === 0) {
+            hasCheckedInitialSeed = true;
+            await seedRealisticLeads();
+            return;
+          }
+          hasCheckedInitialSeed = true;
+          renderAdminPortal();
+        },
+        (error) => console.error('Inquiries listener error:', error)
+      );
+
+      onSnapshot(
+        newsletterColRef(),
+        (snapshot) => {
+          const subs = [];
+          snapshot.forEach((snap) => subs.push({ id: snap.id, ...snap.data() }));
+          subs.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          allSubscribers = subs;
+          renderSubscribersPanel();
+        },
+        (error) => console.error('Newsletter listener error:', error)
+      );
+    }
+
+    async function seedRealisticLeads() {
+      if (!db || !currentUser) return;
+      const seeds = [
+        {
+          refCode: 'BCC-7410',
+          source: 'Contact Form',
+          name: 'Elena Rostova',
+          email: 'erostova@brazosmedtech.com',
+          company: 'Brazos MedTech Systems (Houston, TX)',
+          phone: '(713) 555-0148',
+          service: 'Cloud Architecture & DevOps',
+          budget: '$75,000 – $150,000',
+          details: 'Migrating 14 clinical telemetry microservices to HIPAA-compliant AWS EKS with Terraform IaC and 24/7 Austin SOC coverage.',
+          status: 'New',
+          createdAtMs: Date.now() - 1000 * 60 * 35
+        },
+        {
+          refCode: 'BCC-7398',
+          source: 'Project Estimator',
+          name: 'Marcus Sterling',
+          email: 'm.sterling@lonestartreasury.io',
+          company: 'LoneStar Commercial Treasury (Dallas, TX)',
+          phone: '(214) 555-0182',
+          service: 'Custom Software & SaaS Development, AI, Data Engineering & Automation',
+          budget: '$62,000 – $82,000 (9 – 12 Weeks)',
+          details: 'Estimator Configuration — Complexity: GROWTH, Delivery: STANDARD. Building automated ACH reconciliation and AI risk scoring.',
+          status: 'In Review',
+          createdAtMs: Date.now() - 1000 * 60 * 140
+        }
+      ];
+
+      for (const s of seeds) {
+        await addDoc(inquiriesColRef(), { ...s, createdAt: serverTimestamp() });
+      }
+    }
+
+    window.seedSampleLeads = async function() {
+      if (!db || !currentUser) {
+        showToast('Cloud database connecting — try again in a moment.');
+        return;
+      }
+      const samples = [
+        {
+          name: 'Devon Brooks',
+          email: 'dbrooks@travisgridenergy.com',
+          company: 'Travis Grid Energy (Austin, TX)',
+          phone: '(512) 555-0163',
+          service: 'AI, Data Engineering & Automation',
+          budget: '$75,000 – $150,000',
+          details: 'Need real-time ERCOT battery telemetry pipeline and predictive load-forecasting LLM copilot.'
+        },
+        {
+          name: 'Claire Holloway',
+          email: 'cholloway@alamobancorp.com',
+          company: 'Alamo Commercial Bancorp (San Antonio, TX)',
+          phone: '(210) 555-0129',
+          service: 'Managed IT & Cybersecurity',
+          budget: '$30,000 – $75,000',
+          details: 'Seeking 24/7 SOC monitoring, zero-trust IAM rollout, and annual SOC 2 Type II penetration testing.'
+        }
+      ];
+      const pick = samples[Math.floor(Math.random() * samples.length)];
+      const refCode = await createInquiry({ ...pick, source: 'Contact Form' });
+      showToast(`Added sample inquiry #${refCode} (${pick.company})`);
+    };
+
+    // ==================== 4. FORM EVENT HANDLERS ====================
+    // Contact & Consultation Form
+    document.getElementById('contactInquiryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('contactSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting Inquiry...';
+
+      try {
+        const refCode = await createInquiry({
+          source: 'Contact Form',
+          name: document.getElementById('contactName').value.trim(),
+          email: document.getElementById('contactEmail').value.trim(),
+          company: document.getElementById('contactCompany').value.trim(),
+          phone: document.getElementById('contactPhone').value.trim(),
+          service: document.getElementById('contactService').value,
+          budget: document.getElementById('contactBudget').value,
+          details: document.getElementById('contactDetails').value.trim()
+        });
+
+        document.getElementById('contactRefBadge').textContent = '#' + refCode;
+        document.getElementById('contactConfirmationCard').classList.remove('hidden');
+        e.target.reset();
+        showToast(`Inquiry #${refCode} saved! Follow-up scheduled from Support@bytecorecraft.com.`);
+      } catch (err) {
+        console.error(err);
+        showToast('Unable to save inquiry. Please check connection.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Project Inquiry';
+      }
+    });
+
+    // Project Estimator Form
+    document.getElementById('estimatorSubmitForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('estSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving Estimate...';
+
+      try {
+        const selectedNames = SERVICES.filter(s => selectedServiceIds.has(s.id)).map(s => s.title).join(', ');
+        const priceRange = document.getElementById('estimatePriceRange').textContent;
+        const duration = document.getElementById('estimateDuration').textContent;
+
+        const refCode = await createInquiry({
+          source: 'Project Estimator',
+          name: document.getElementById('estName').value.trim(),
+          email: document.getElementById('estEmail').value.trim(),
+          company: document.getElementById('estCompany').value.trim(),
+          phone: 'Via Project Estimator',
+          service: selectedNames || 'Custom Software Engineering',
+          budget: `${priceRange} (${duration})`,
+          details: `Estimator Configuration — Complexity: ${selectedComplexity.toUpperCase()}, Delivery Speed: ${selectedTimeline.toUpperCase()}. Selected Services: ${selectedNames}.`
+        });
+
+        document.getElementById('estSuccessRef').textContent = `Reference ID: #${refCode}`;
+        document.getElementById('estSuccessBanner').classList.remove('hidden');
+        e.target.reset();
+        showToast(`Estimate #${refCode} submitted to Bytecorecraft!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Could not submit estimate. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Estimate to Engineering Team';
+      }
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      const feedback = document.getElementById('newsletterFeedback');
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+
+      if (allSubscribers.some(s => (s.email || '').toLowerCase() === email)) {
+        feedback.textContent = '✓ Already subscribed to Bytecorecraft Architecture Briefing.';
+        feedback.className = 'text-xs font-medium text-[#38bdf8] block';
+        return;
+      }
+
+      try {
+        await subscribeNewsletter(email);
+        input.value = '';
+        feedback.textContent = '✓ Subscribed! Watch your inbox from Support@bytecorecraft.com.';
+        feedback.className = 'text-xs font-medium text-emerald-400 block';
+        showToast('Newsletter subscription saved to database!');
+      } catch (err) {
+        console.error(err);
+        feedback.textContent = 'Unable to subscribe right now.';
+        feedback.className = 'text-xs font-medium text-rose-400 block';
+      }
+    });
+
+    // ==================== 5. ADMIN PORTAL ACTIONS & RENDERING ====================
+    window.handleStatusSelect = async function(docId, newStatus) {
+      try {
+        await updateInquiryStatus(docId, newStatus);
+        showToast(`Lead updated to "${newStatus}"`);
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to update status.');
+      }
+    };
+
+    window.handleDeleteLead = async function(docId) {
+      try {
+        await deleteInquiry(docId);
+        closeModal('leadDetailModal');
+        showToast('Inquiry removed from pipeline.');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to delete inquiry.');
+      }
+    };
+
+    window.inspectLeadBrief = function(docId) {
+      const lead = allLeads.find(l => l.id === docId);
+      if (!lead) return;
+      const dateStr = lead.createdAtMs
+        ? new Date(lead.createdAtMs).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
+        : 'Just now';
+
+      const mailSubject = encodeURIComponent(`Re: Bytecorecraft Project Inquiry #${lead.refCode || 'BCC'} — ${lead.company}`);
+      const mailBody = encodeURIComponent(`Hi ${lead.name},\n\nThank you for contacting Bytecorecraft (Austin, TX) regarding ${lead.service}.\n\nBest regards,\nBytecorecraft Solutions Team\nSupport@bytecorecraft.com | (512) 555-0194`);
+
+      document.getElementById('leadDetailContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8] font-mono text-xs font-bold">#${escapeHtml(lead.refCode || 'BCC')}</span>
+            <span class="px-2.5 py-0.5 rounded bg-[#1e293b] text-slate-300 font-mono text-xs">${escapeHtml(lead.source || 'Contact Form')}</span>
+            <span class="text-xs text-slate-400 ml-auto">${dateStr}</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white">${escapeHtml(lead.name)}</h3>
+            <p class="text-sm text-[#38bdf8]">${escapeHtml(lead.company)} • ${escapeHtml(lead.email)}</p>
+            <p class="text-xs text-slate-400 mt-0.5">Phone: ${escapeHtml(lead.phone || 'Not provided')}</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] text-xs">
+            <div>
+              <span class="text-slate-400 block">Requested Service</span>
+              <span class="text-white font-semibold mt-0.5 block">${escapeHtml(lead.service)}</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Budget / Estimate</span>
+              <span class="text-emerald-400 font-semibold mt-0.5 block">${escapeHtml(lead.budget)}</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-slate-300 block mb-1.5">Project Details &amp; Scope</span>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b] text-xs sm:text-sm text-slate-300 leading-relaxed">
+              ${escapeHtml(lead.details || 'No details provided.')}
+            </div>
+          </div>
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#1e293b]">
+            <button onclick="handleDeleteLead('${lead.id}')" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">
+              Delete Entry
+            </button>
+            <div class="flex items-center gap-2">
+              <a href="mailto:${encodeURIComponent(lead.email)}?cc=Support@bytecorecraft.com&subject=${mailSubject}&body=${mailBody}" class="px-4 py-2 rounded-xl bg-[#38bdf8] hover:bg-sky-300 text-slate-950 font-bold text-xs transition">
+                Reply via Support@bytecorecraft.com
+              </a>
+              <button onclick="closeModal('leadDetailModal')" class="px-3.5 py-2 rounded-xl bg-[#1e293b] hover:bg-slate-700 text-white text-xs font-semibold transition">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('leadDetailModal').classList.remove('hidden');
+    };
+
+    function renderAdminPortal() {
+      const total = allLeads.length;
+      const newCount = allLeads.filter(l => l.status === 'New').length;
+      const reviewCount = allLeads.filter(l => l.status === 'In Review').length;
+      const contactedCount = allLeads.filter(l => l.status === 'Contacted').length;
+
+      document.getElementById('newLeadsBadge').textContent = newCount;
+      document.getElementById('heroLeadCounter').textContent = total;
+      document.getElementById('kpiTotalLeads').textContent = total;
+      document.getElementById('kpiNewLeads').textContent = newCount;
+      document.getElementById('kpiReviewLeads').textContent = reviewCount;
+      document.getElementById('kpiContactedLeads').textContent = contactedCount;
+
+      const filtered = allLeads.filter(lead => {
+        const statusOk = activeStatusFilter === 'All' || lead.status === activeStatusFilter;
+        const q = adminSearchQuery.toLowerCase();
+        const searchOk = !q ||
+          (lead.name || '').toLowerCase().includes(q) ||
+          (lead.company || '').toLowerCase().includes(q) ||
+          (lead.email || '').toLowerCase().includes(q) ||
+          (lead.refCode || '').toLowerCase().includes(q) ||
+          (lead.service || '').toLowerCase().includes(q);
+        return statusOk && searchOk;
+      });
+
+      const tbody = document.getElementById('adminLeadsTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">No client inquiries match the current filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(lead => {
+        const dateStr = lead.createdAtMs
+          ? new Date(lead.createdAtMs).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : 'Just now';
+
+        const statusBadgeClass =
+          lead.status === 'New' ? 'bg-[#38bdf8]/15 text-[#38bdf8] border-[#38bdf8]/40' :
+          lead.status === 'In Review' ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' :
+          'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+
+        return `
+          <tr class="hover:bg-[#171f31]/70 transition">
+            <td class="py-3.5 px-4 align-top">
+              <div class="font-mono font-bold text-white text-xs">#${escapeHtml(lead.refCode || 'BCC')}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${dateStr}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <div class="font-semibold text-white">${escapeHtml(lead.name)}</div>
+              <div class="text-xs text-[#38bdf8]">${escapeHtml(lead.company)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(lead.email)}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <div class="text-xs text-slate-200 font-medium max-w-[230px]">${escapeHtml(lead.service)}</div>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#0b0f19] border border-[#1e293b] font-mono text-[10px] text-slate-400">${escapeHtml(lead.source || 'Contact Form')}</span>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <span class="font-mono text-xs text-emerald-400 font-semibold">${escapeHtml(lead.budget)}</span>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <select onchange="handleStatusSelect('${lead.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold outline-none cursor-pointer ${statusBadgeClass}">
+                <option value="New" class="bg-[#121826] text-white" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="In Review" class="bg-[#121826] text-white" ${lead.status === 'In Review' ? 'selected' : ''}>In Review</option>
+                <option value="Contacted" class="bg-[#121826] text-white" ${lead.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+              </select>
+            </td>
+            <td class="py-3.5 px-4 align-top text-right whitespace-nowrap space-x-1.5">
+              <button onclick="inspectLeadBrief('${lead.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0b0f19] hover:bg-[#1e293b] border border-[#1e293b] text-xs text-slate-200 transition">
+                Inspect Brief
+              </button>
+              <button onclick="handleDeleteLead('${lead.id}')" title="Delete entry" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/30 text-xs text-rose-300 transition">
+                ✕
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderSubscribersPanel() {
+      document.getElementById('kpiSubscribers').textContent = allSubscribers.length;
+      document.getElementById('subscriberCountPill').textContent = `${allSubscribers.length} subscriber${allSubscribers.length === 1 ? '' : 's'}`;
+      const tbody = document.getElementById('subscribersTableBody');
+      if (allSubscribers.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-500">No newsletter subscribers yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = allSubscribers.map(sub => {
+        const dt = sub.createdAtMs ? new Date(sub.createdAtMs).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'Just now';
+        return `
+          <tr class="hover:bg-[#171f31]/60">
+            <td class="py-3 px-4 font-mono text-xs text-white">${escapeHtml(sub.email)}</td>
+            <td class="py-3 px-4 text-xs text-slate-400">${dt}</td>
+            <td class="py-3 px-4 text-right">
+              <a href="mailto:${encodeURIComponent(sub.email)}?cc=Support@bytecorecraft.com&subject=Bytecorecraft%20Architecture%20Briefing" class="text-xs text-[#38bdf8] hover:underline font-medium">
+                Email Subscriber →
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.switchAdminSubTab = function(tab) {
+      activeAdminSubTab = tab;
+      const inqPanel = document.getElementById('adminInquiriesPanel');
+      const subPanel = document.getElementById('adminSubscribersPanel');
+      const filterGroup = document.getElementById('statusFilterGroup');
+      const tabInqBtn = document.getElementById('adminTabInquiries');
+      const tabSubBtn = document.getElementById('adminTabSubscribers');
+
+      if (tab === 'subscribers') {
+        inqPanel.classList.add('hidden');
+        subPanel.classList.remove('hidden');
+        filterGroup.classList.add('hidden');
+        tabSubBtn.className = 'px-3 py-1.5 rounded-lg bg-[#6366f1] text-white font-semibold text-xs transition';
+        tabInqBtn.className = 'px-3 py-1.5 rounded-lg text-slate-300 hover:text-white font-medium text-xs transition';
+      } else {
+        subPanel.classList.add('hidden');
+        inqPanel.classList.remove('hidden');
+        filterGroup.classList.remove('hidden');
+        tabInqBtn.className = 'px-3 py-1.5 rounded-lg bg-[#6366f1] text-white font-semibold text-xs transition';
+        tabSubBtn.className = 'px-3 py-1.5 rounded-lg text-slate-300 hover:text-white font-medium text-xs transition';
+      }
+    };
+
+    document.querySelectorAll('.admin-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-[#38bdf8]', 'text-slate-950', 'font-semibold');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('active', 'bg-[#38bdf8]', 'text-slate-950', 'font-semibold');
+        btn.classList.remove('text-slate-300');
+        activeStatusFilter = btn.dataset.status;
+        renderAdminPortal();
+      });
+    });
+
+    document.getElementById('adminSearchInput').addEventListener('input', (e) => {
+      adminSearchQuery = e.target.value;
+      renderAdminPortal();
+    });
+
+    // ==================== 6. PUBLIC FRONTEND RENDERERS ====================
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = SERVICES.map(s => `
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/25 flex items-center justify-center text-[#38bdf8]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">${s.icon}</svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#0b0f19] border border-[#1e293b] text-[#818cf8] font-mono text-[11px] font-semibold">${s.tag}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">${s.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${s.desc}</p>
+            <ul class="space-y-1.5 pt-2 border-t border-[#1e293b]/80 text-xs text-slate-300">
+              ${s.bullets.map(b => `<li class="flex items-center gap-2"><span class="text-[#38bdf8]">▸</span><span>${b}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="requestServiceScope('${s.id}')" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#38bdf8]/20 to-[#6366f1]/20 hover:from-[#38bdf8]/30 hover:to-[#6366f1]/30 border border-[#38bdf8]/40 text-xs font-semibold text-white transition">
+              Request Scope
+            </button>
+            <button onclick="addServiceToEstimator('${s.id}')" class="py-2.5 px-3 rounded-xl bg-[#0b0f19] hover:bg-[#1e293b] border border-[#1e293b] text-xs font-medium text-slate-300 hover:text-[#38bdf8] transition">
+              + Estimate
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Pre-fills the Contact Form when user clicks "Request Scope" on any service card
+    window.requestServiceScope = function(serviceId) {
+      const svc = SERVICES.find(s => s.id === serviceId);
+      if (!svc) return;
+      const selectEl = document.getElementById('contactService');
+      const detailsEl = document.getElementById('contactDetails');
+      if (selectEl) selectEl.value = svc.dropdownValue;
+      if (detailsEl && !detailsEl.value.trim()) {
+        detailsEl.value = `Interested in ${svc.title} (${svc.tag}). Looking to discuss architecture, timeline, and engineering team availability.`;
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Pre-filled contact form for ${svc.title}`);
+    };
+
+    window.addServiceToEstimator = function(serviceId) {
+      selectedServiceIds.add(serviceId);
+      renderEstimatorPills();
+      recalculateEstimate();
+      document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+      showToast('Added capability to Project Cost Estimator');
+    };
+
+    function renderTechStack(category) {
+      const items = TECH_STACK[category] || [];
+      document.getElementById('techStackContainer').innerHTML = items.map(item => `
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8]"></span>
+            <span class="px-2 py-0.5 rounded bg-[#1e293b] text-[#818cf8] font-mono text-[10.5px]">${item.badge}</span>
+          </div>
+          <div class="font-bold text-base text-white">${item.name}</div>
+          <div class="text-xs text-slate-400">${item.role}</div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.tech-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tech-tab').forEach(b => {
+          b.classList.remove('active', 'bg-[#38bdf8]', 'text-slate-950');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('active', 'bg-[#38bdf8]', 'text-slate-950');
+        btn.classList.remove('text-slate-300');
+        renderTechStack(btn.dataset.cat);
+      });
+    });
+
+    function renderCaseStudies() {
+      document.getElementById('caseStudiesGrid').innerHTML = CASE_STUDIES.map(cs => `
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-[#38bdf8]">📍 ${cs.city}</span>
+              <span class="text-slate-400">${cs.industry}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">${cs.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${cs.summary}</p>
+          </div>
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <div>
+                <div class="text-xs font-extrabold text-emerald-400">${cs.metric}</div>
+                <div class="text-[10px] text-slate-500">Measured ROI</div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-white">${cs.secondaryMetric}</div>
+                <div class="text-[10px] text-slate-500">SLA / Benchmark</div>
+              </div>
+            </div>
+            <button onclick="openCaseStudyModal('${cs.id}')" class="w-full py-2.5 rounded-xl bg-[#1a2234] hover:bg-[#232e46] text-xs font-semibold text-white transition">
+              View Case Study →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.openCaseStudyModal = function(id) {
+      const cs = CASE_STUDIES.find(c => c.id === id);
+      if (!cs) return;
+      document.getElementById('caseModalContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8]">${cs.city}</span>
+            <span class="text-slate-400">${cs.industry}</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-white">${cs.title}</h3>
+          <div class="space-y-3 text-sm text-slate-300">
+            <div class="p-4 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <div class="font-mono text-xs text-rose-400 uppercase mb-1">Business Challenge</div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${cs.challenge}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <div class="font-mono text-xs text-[#38bdf8] uppercase mb-1">Bytecorecraft Architecture Solution</div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${cs.solution}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div class="font-mono text-xs text-emerald-400 uppercase mb-1.5">Verified Outcomes</div>
+              <ul class="space-y-1 text-xs sm:text-sm text-emerald-100">
+                ${cs.impact.map(i => `<li>✓ ${i}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <a href="mailto:Support@bytecorecraft.com?subject=Case%20Study%20Inquiry:%20${encodeURIComponent(cs.title)}" class="text-xs font-mono text-[#38bdf8] hover:underline">
+              Questions? Support@bytecorecraft.com
+            </a>
+            <a href="#contact" onclick="closeModal('caseStudyModal')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#6366f1] text-slate-950 font-bold text-xs">
+              Start a Similar Project
+            </a>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseStudyModal').classList.remove('hidden');
+    };
+
+    // ==================== 7. ESTIMATOR CALCULATOR LOGIC ====================
+    function renderEstimatorPills() {
+      const container = document.getElementById('estimatorServicePills');
+      container.innerHTML = SERVICES.map(s => {
+        const active = selectedServiceIds.has(s.id);
+        return `
+          <button type="button" onclick="toggleEstimatorService('${s.id}')" class="p-3 rounded-xl border text-left transition flex items-center justify-between gap-2 ${
+            active
+              ? 'border-[#38bdf8] bg-[#38bdf8]/12 text-white'
+              : 'border-[#1e293b] bg-[#0b0f19] text-slate-300 hover:border-slate-600'
+          }">
+            <span class="text-xs font-semibold truncate">${s.title}</span>
+            <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 ${
+              active ? 'bg-[#38bdf8] text-slate-950' : 'bg-[#1e293b] text-slate-400'
+            }">${active ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.toggleEstimatorService = function(id) {
+      if (selectedServiceIds.has(id)) {
+        if (selectedServiceIds.size > 1) selectedServiceIds.delete(id);
+      } else {
+        selectedServiceIds.add(id);
+      }
+      renderEstimatorPills();
+      recalculateEstimate();
+    };
+
+    document.querySelectorAll('.complexity-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.complexity-btn').forEach(b => {
+          b.classList.remove('active', 'border-[#38bdf8]', 'bg-[#38bdf8]/10');
+          b.classList.add('border-[#1e293b]', 'bg-[#0b0f19]');
+        });
+        btn.classList.add('active', 'border-[#38bdf8]', 'bg-[#38bdf8]/10');
+        btn.classList.remove('border-[#1e293b]', 'bg-[#0b0f19]');
+        selectedComplexity = btn.dataset.complexity;
+        recalculateEstimate();
+      });
+    });
+
+    document.querySelectorAll('.timeline-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.timeline-btn').forEach(b => {
+          b.classList.remove('active', 'border-[#38bdf8]', 'bg-[#38bdf8]/10');
+          b.classList.add('border-[#1e293b]', 'bg-[#0b0f19]');
+        });
+        btn.classList.add('active', 'border-[#38bdf8]', 'bg-[#38bdf8]/10');
+        btn.classList.remove('border-[#1e293b]', 'bg-[#0b0f19]');
+        selectedTimeline = btn.dataset.timeline;
+        recalculateEstimate();
+      });
+    });
+
+    function recalculateEstimate() {
+      const activeServices = SERVICES.filter(s => selectedServiceIds.has(s.id));
+      let baseSum = activeServices.reduce((acc, s) => acc + s.baseCost, 0);
+      let baseWeeks = activeServices.reduce((acc, s) => acc + s.weeks, 0);
+
+      if (activeServices.length > 1) {
+        baseSum *= 0.88;
+        baseWeeks = Math.ceil(baseWeeks * 0.78);
+      }
+
+      const compMult = selectedComplexity === 'mvp' ? 1.0 : selectedComplexity === 'growth' ? 1.55 : 2.3;
+      const speedMult = selectedTimeline === 'accelerated' ? 1.2 : 1.0;
+
+      const lowEst = Math.round((baseSum * compMult * speedMult) / 1000) * 1000;
+      const highEst = Math.round((lowEst * 1.32) / 1000) * 1000;
+
+      let minWeeks = Math.max(3, Math.round(baseWeeks * (selectedComplexity === 'mvp' ? 0.85 : selectedComplexity === 'growth' ? 1.15 : 1.5)));
+      if (selectedTimeline === 'accelerated') minWeeks = Math.max(3, Math.round(minWeeks * 0.75));
+      const maxWeeks = minWeeks + 3;
+
+      document.getElementById('estimatePriceRange').textContent = `$${lowEst.toLocaleString()} – $${highEst.toLocaleString()}`;
+      document.getElementById('estimateDuration').textContent = `${minWeeks} – ${maxWeeks} Weeks`;
+      document.getElementById('estimateSummaryServices').textContent = activeServices.map(s => s.title).join(', ');
+      document.getElementById('estimateSquad').textContent =
+        selectedComplexity === 'mvp' ? '1 Tech Lead, 2 Full-Stack, 1 QA' :
+        selectedComplexity === 'growth' ? '1 Architect, 3 Engineers, 1 DevOps, 1 QA' :
+        'Principal Architect, 5+ Engineers, SecOps Lead';
+    }
+
+    // ==================== 8. VIEW NAVIGATION, CLIPBOARD & CLOCK ====================
+    window.switchView = function(view) {
+      const publicView = document.getElementById('publicView');
+      const adminView = document.getElementById('adminView');
+      const label = document.getElementById('adminToggleLabel');
+
+      if (view === 'admin') {
+        publicView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        label.textContent = 'Public Site';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        adminView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+        label.textContent = 'Admin Portal';
+      }
+    };
+
+    window.toggleAdminView = function() {
+      const isAdminHidden = document.getElementById('adminView').classList.contains('hidden');
+      switchView(isAdminHidden ? 'admin' : 'public');
+    };
+
+    window.toggleMobileMenu = function() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    window.copySupportEmail = function() {
+      const email = 'Support@bytecorecraft.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied Support@bytecorecraft.com to clipboard!');
+    };
+
+    function updateAustinOfficeClock() {
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        });
+        const hour24 = Number(new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          hour: 'numeric',
+          hour12: false
+        }).format(now));
+        const dayStr = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          weekday: 'short'
+        }).format(now);
+
+        const isWeekday = !['Sat', 'Sun'].includes(dayStr);
+        const isOpen = isWeekday && hour24 >= 8 && hour24 < 18;
+        const timeText = document.getElementById('austinTimeText');
+        const dot = document.getElementById('austinStatusDot');
+        if (timeText && dot) {
+          timeText.textContent = `Austin ${formatter.format(now)} • ${isOpen ? 'HQ Open' : '24/7 NOC'}`;
+          dot.className = 'w-2 h-2 rounded-full ' + (isOpen ? 'bg-emerald-400' : 'bg-[#38bdf8]');
+        }
+      } catch (e) {
+        // Fallback if Intl timezone unavailable
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function startLiveTelemetry() {
+      setInterval(() => {
+        const el = document.getElementById('liveLatency');
+        if (el) el.textContent = Math.floor(10 + Math.random() * 6);
+      }, 2800);
+    }
+
+    // Boot Firebase Backend
+    initBackend();
+  </script>
+</body>
+</html>
